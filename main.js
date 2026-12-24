@@ -1,4 +1,4 @@
-const RELEASE_BASE = "https://github.com/r1b2d1n2-glitch/abebuilds/releases/latest/download/";
+const RELEASE_BASE = "https://github.com/r1b2d1n2-glitch/abe_online/releases/latest/download/";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const isLocalPreview = location.protocol.startsWith("http") && LOCAL_HOSTS.has(location.hostname);
 

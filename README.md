@@ -2,11 +2,11 @@
 
 Community archive with platform downloads and a browser player. The site uses static HTML, CSS and JavaScript.
 
-[Play or install on GitHub Pages](https://r1b2d1n2-glitch.github.io/abebuilds/play/) · [GitHub Releases](https://github.com/r1b2d1n2-glitch/abebuilds/releases)
+[Play or install on GitHub Pages](https://r1b2d1n2-glitch.github.io/abe_online/play/) · [GitHub Releases](https://github.com/r1b2d1n2-glitch/abe_online/releases)
 
 ## Preview the site
 
-From the repository root, run `sh scripts/preview.sh` with Python 3 installed. Open [the local preview](http://127.0.0.1:4173/abebuilds/).
+From the repository root, run `sh scripts/preview.sh` with Python 3 installed. Open [the local preview](http://127.0.0.1:4173/abe_online/).
 
 The preview uses archives in `_release-assets/` when available and otherwise links to the latest GitHub release assets. If the manifest is unavailable, the page links to the release list.
 
