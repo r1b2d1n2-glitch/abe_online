@@ -18,16 +18,34 @@
     "appId": "io.github.r1b2d1n2glitch.abeonline",
     "productName": "ABE Online",
     "artifactName": "abe-online-${version}-${os}-${arch}.${ext}",
-    "files": ["main.cjs", "package.json"],
-    "directories": { "buildResources": "../assets" },
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "../assets"
+    },
     "extraResources": [
-      { "from": "../play", "to": "game/play", "filter": ["**/*", "!TemplateData/**"] },
-      { "from": "../assets", "to": "game/assets" }
+      {
+        "from": "../play",
+        "to": "game/play",
+        "filter": [
+          "**/*",
+          "!TemplateData/**"
+        ]
+      },
+      {
+        "from": "../assets",
+        "to": "game/assets"
+      }
     ],
     "linux": {
       "icon": "../assets/app-icon-512.png",
       "category": "Game",
-      "target": ["AppImage", "flatpak"]
+      "target": [
+        "AppImage",
+        "flatpak"
+      ]
     },
     "flatpak": {
       "runtimeVersion": "26.08",
@@ -43,12 +61,6 @@
     "win": {
       "icon": "../assets/app-icon-512.png",
       "target": "nsis"
-    },
-    "mac": {
-      "icon": "../assets/app-icon-512.png",
-      "category": "public.app-category.games",
-      "target": "dmg",
-      "identity": "-"
     }
   }
 }

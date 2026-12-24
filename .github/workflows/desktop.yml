@@ -20,16 +20,6 @@ jobs:
             key: windows-x64
             flags: --win nsis --x64
             pattern: desktop/dist/*.exe
-          - name: macOS Apple silicon
-            runner: macos-15
-            key: mac-arm64
-            flags: --mac dmg --arm64
-            pattern: desktop/dist/*.dmg
-          - name: macOS Intel
-            runner: macos-15
-            key: mac-x64
-            flags: --mac dmg --x64
-            pattern: desktop/dist/*.dmg
           - name: Linux AppImage
             runner: ubuntu-24.04
             key: linux-appimage
@@ -90,7 +80,6 @@ jobs:
           Desktop edition powered by Electron. The game files are bundled for local play.
 
           - Windows x64 installer
-          - macOS DMGs for Apple silicon and Intel (ad-hoc signed)
           - Linux x64 AppImage and Flatpak
 
           The desktop edition has its own save profile.
@@ -98,4 +87,4 @@ jobs:
           Fan-made community archive. Not affiliated with Rovio Entertainment. Angry Birds Epic and all related assets belong to their respective rights holders.
           NOTES
           gh release create "$tag" release-assets/* --target "$GITHUB_SHA" --latest=false \
-            --title "Desktop $version · Windows, macOS and Linux" --notes-file "$RUNNER_TEMP/desktop-notes.md"
+            --title "Installers $version · Windows and Linux" --notes-file "$RUNNER_TEMP/desktop-notes.md"

@@ -26,6 +26,6 @@ Fan-made community archive. Not affiliated with Rovio Entertainment. Angry Birds
 
 ## Desktop edition
 
-The Electron edition bundles the Unity WebGL build and runs locally on Windows, macOS and Linux. It uses a separate save profile from the browser edition.
+The Electron edition bundles the Unity WebGL build and runs locally on Windows and Linux. It uses a separate save profile from the browser edition.
 
-From `desktop/`, use Node.js 24 and pnpm 11.25.0, then run `pnpm install --frozen-lockfile` and `pnpm start`. Run `pnpm run dist` with the target for your platform, such as `--linux AppImage --x64`. Flatpak builds require Flatpak Builder and the 26.08 Freedesktop SDK and Electron base app. The **Desktop installers** workflow packages Windows NSIS, macOS DMGs for Apple silicon and Intel, and Linux AppImage and Flatpak.
+From `desktop/`, use Node.js 24 and pnpm 11.25.0, then run `pnpm install --frozen-lockfile` and `pnpm start`. Run `pnpm run dist` with the target for your platform, such as `--linux AppImage --x64`. Flatpak builds require Flatpak Builder and the 26.08 Freedesktop SDK and Electron base app. The **Desktop installers** workflow packages Windows NSIS and Linux AppImage and Flatpak. The macOS ZIP and Android APK are supplied separately.
