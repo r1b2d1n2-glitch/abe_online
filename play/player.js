@@ -274,7 +274,7 @@ window.addEventListener("orientationchange", () => {
   scheduleLayout();
   window.setTimeout(scheduleLayout, 350);
 });
-if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
+if (location.protocol === "abe:" || window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
   installHelp.hidden = true;
 } else {
   const showInstallHelp = () => {

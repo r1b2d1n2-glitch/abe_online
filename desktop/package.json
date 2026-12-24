@@ -1,0 +1,54 @@
+{
+  "name": "abe-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop edition of the Angry Birds Epic fan-made archive",
+  "author": "abe_online contributors",
+  "main": "main.cjs",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.r1b2d1n2glitch.abeonline",
+    "productName": "ABE Online",
+    "artifactName": "abe-online-${version}-${os}-${arch}.${ext}",
+    "files": ["main.cjs", "package.json"],
+    "directories": { "buildResources": "../assets" },
+    "extraResources": [
+      { "from": "../play", "to": "game/play", "filter": ["**/*", "!TemplateData/**"] },
+      { "from": "../assets", "to": "game/assets" }
+    ],
+    "linux": {
+      "icon": "../assets/app-icon-512.png",
+      "category": "Game",
+      "target": ["AppImage", "flatpak"]
+    },
+    "flatpak": {
+      "runtimeVersion": "26.08",
+      "baseVersion": "26.08",
+      "finishArgs": [
+        "--share=ipc",
+        "--socket=wayland",
+        "--socket=fallback-x11",
+        "--device=dri",
+        "--socket=pulseaudio"
+      ]
+    },
+    "win": {
+      "icon": "../assets/app-icon-512.png",
+      "target": "nsis"
+    },
+    "mac": {
+      "icon": "../assets/app-icon-512.png",
+      "category": "public.app-category.games",
+      "target": "dmg",
+      "identity": "-"
+    }
+  }
+}

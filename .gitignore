@@ -1,3 +1,5 @@
 /_release-assets/
 .DS_Store
 .playwright-cli/
+/desktop/node_modules/
+/desktop/dist/

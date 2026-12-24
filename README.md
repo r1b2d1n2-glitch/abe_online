@@ -23,3 +23,9 @@ In the repository's Pages settings, choose **Deploy from a branch** and select t
 Native installers belong in GitHub Releases. Include the Linux AppImage and Flatpak bundle alongside the Windows, macOS and Android files when those builds are available.
 
 Fan-made community archive. Not affiliated with Rovio Entertainment. Angry Birds Epic and all related assets belong to their respective rights holders.
+
+## Desktop edition
+
+The Electron edition bundles the Unity WebGL build and runs locally on Windows, macOS and Linux. It uses a separate save profile from the browser edition.
+
+From `desktop/`, use Node.js 24 and pnpm 11.25.0, then run `pnpm install --frozen-lockfile` and `pnpm start`. Run `pnpm run dist` with the target for your platform, such as `--linux AppImage --x64`. Flatpak builds require Flatpak Builder and the 26.08 Freedesktop SDK and Electron base app. The **Desktop installers** workflow packages Windows NSIS, macOS DMGs for Apple silicon and Intel, and Linux AppImage and Flatpak.

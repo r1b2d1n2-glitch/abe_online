@@ -1,0 +1,101 @@
+name: Desktop installers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-2025
+            key: windows-x64
+            flags: --win nsis --x64
+            pattern: desktop/dist/*.exe
+          - name: macOS Apple silicon
+            runner: macos-15
+            key: mac-arm64
+            flags: --mac dmg --arm64
+            pattern: desktop/dist/*.dmg
+          - name: macOS Intel
+            runner: macos-15
+            key: mac-x64
+            flags: --mac dmg --x64
+            pattern: desktop/dist/*.dmg
+          - name: Linux AppImage
+            runner: ubuntu-24.04
+            key: linux-appimage
+            flags: --linux AppImage --x64
+            pattern: desktop/dist/*.AppImage
+          - name: Linux Flatpak
+            runner: ubuntu-24.04
+            key: linux-flatpak
+            flags: --linux flatpak --x64
+            pattern: desktop/dist/*.flatpak
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: desktop/package.json
+      - name: Install Flatpak tooling and runtime
+        if: matrix.key == 'linux-flatpak'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak --user install -y --noninteractive flathub org.freedesktop.Sdk//26.08 org.electronjs.Electron2.BaseApp//26.08
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: pnpm install --frozen-lockfile
+      - name: Build installer
+        working-directory: desktop
+        run: pnpm run dist ${{ matrix.flags }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.key }}
+          path: ${{ matrix.pattern }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Publish the desktop release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version desktop/package.json)
+          tag="desktop-v$version"
+          cat > "$RUNNER_TEMP/desktop-notes.md" <<'NOTES'
+          Desktop edition powered by Electron. The game files are bundled for local play.
+
+          - Windows x64 installer
+          - macOS DMGs for Apple silicon and Intel (ad-hoc signed)
+          - Linux x64 AppImage and Flatpak
+
+          The desktop edition has its own save profile.
+
+          Fan-made community archive. Not affiliated with Rovio Entertainment. Angry Birds Epic and all related assets belong to their respective rights holders.
+          NOTES
+          gh release create "$tag" release-assets/* --target "$GITHUB_SHA" --latest=false \
+            --title "Desktop $version · Windows, macOS and Linux" --notes-file "$RUNNER_TEMP/desktop-notes.md"
