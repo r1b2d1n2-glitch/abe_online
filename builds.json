@@ -1,21 +1,28 @@
 {
   "windows": {
-    "file": "angry-birds-epic-windows-x64.zip",
-    "available": false,
-    "label": "Installer pending",
-    "note": "No installer has been published for this platform."
+    "file": "abe-online-1.0.0-win-x64.exe",
+    "release": "desktop-v1.0.0",
+    "size": 331888405,
+    "download": "Download EXE",
+    "label": "Electron \u00b7 Windows x64",
+    "note": "Includes the game files for local play.",
+    "built": "2026-12-24"
   },
   "macos": {
     "file": "angry-birds-epic-macos.zip",
-    "available": false,
-    "label": "Installer pending",
-    "note": "No installer has been published for this platform."
+    "release": "desktop-v1.0.0",
+    "size": 344305981,
+    "download": "Download ZIP",
+    "label": "Unity build \u00b7 Universal",
+    "note": "The supplied Epic.app includes Apple silicon and Intel executables."
   },
   "android": {
     "file": "angry-birds-epic-android.apk",
-    "available": false,
-    "label": "Installer pending",
-    "note": "No installer has been published for this platform."
+    "release": "desktop-v1.0.0",
+    "size": 274695872,
+    "download": "Download APK",
+    "label": "Unity build \u00b7 Signature verified",
+    "note": "The supplied APK targets ARM64 and ARMv7 and declares Android 6.0 as its minimum."
   },
   "ios": {
     "file": "angry-birds-epic-ios-xcode-project.zip",
@@ -29,11 +36,23 @@
     "built": "2026-10-16",
     "status": "tested",
     "label": "Tested",
-    "note": "Played automatically in Chrome: intro, battles, returns to the world map, camp and reload with saved progress."
+    "note": "Browser launch verified in Chromium. Play online or install as a web app.",
+    "release": "webgl-v1"
   },
   "linux": {
-    "available": false,
-    "label": "Installers pending",
-    "note": "The AppImage and Flatpak bundle are planned for GitHub Releases."
+    "file": "abe-online-1.0.0-linux-x86_64.AppImage",
+    "release": "desktop-v1.0.0",
+    "size": 350799026,
+    "download": "Download AppImage",
+    "label": "Electron \u00b7 Linux x64",
+    "note": "Includes the game files for local play.",
+    "built": "2026-12-24",
+    "otherDownloads": [
+      {
+        "file": "abe-online-1.0.0-linux-x86_64.flatpak",
+        "release": "desktop-v1.0.0",
+        "label": "Download Flatpak"
+      }
+    ]
   }
 }

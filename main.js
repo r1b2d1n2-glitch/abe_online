@@ -1,4 +1,5 @@
-const RELEASE_BASE = "https://github.com/r1b2d1n2-glitch/abe_online/releases/latest/download/";
+const RELEASES = "https://github.com/r1b2d1n2-glitch/abe_online/releases/";
+const RELEASE_SEGMENT = /^[\w-][\w.-]*$/;
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const isLocalPreview = location.protocol.startsWith("http") && LOCAL_HOSTS.has(location.hostname);
 
@@ -12,7 +13,7 @@ function formatSize(bytes) {
   return `${bytes.toFixed(unit > 0 && bytes < 10 ? 1 : 0)} ${units[unit]}`;
 }
 
-async function downloadURL(filename) {
+async function downloadURL(filename, release) {
   const encodedName = encodeURIComponent(filename);
   if (isLocalPreview) {
     const localURL = `./_release-assets/${encodedName}`;
@@ -25,7 +26,8 @@ async function downloadURL(filename) {
       // The public release remains available when the local check fails.
     }
   }
-  return `${RELEASE_BASE}${encodedName}`;
+  const channel = RELEASE_SEGMENT.test(release ?? "") ? `download/${encodeURIComponent(release)}` : "latest/download";
+  return `${RELEASES}${channel}/${encodedName}`;
 }
 
 async function renderBuild(section, build) {
@@ -44,14 +46,29 @@ async function renderBuild(section, build) {
     status.hidden = false;
   }
 
-  if (build.available !== false && typeof build.file === "string" && /^[\w-][\w.-]*$/.test(build.file)) {
+  if (build.available === false) return;
+  if (typeof build.file === "string" && RELEASE_SEGMENT.test(build.file)) {
     const link = section.querySelector("[data-download]");
-    const label = section.dataset.platform === "webgl" ? "Download ZIP" : "Download";
-    link.href = await downloadURL(build.file);
+    const defaultLabel = section.dataset.platform === "webgl" ? "Download ZIP" : "Download";
+    const label = typeof build.download === "string" ? build.download : defaultLabel;
+    link.href = await downloadURL(build.file, build.release);
     link.setAttribute("download", build.file);
     link.setAttribute("aria-label", `${label} for ${link.dataset.platformName}`);
     link.querySelector("span").textContent = label;
   }
+
+  const otherDownloads = section.querySelector("[data-other-downloads]");
+  if (!otherDownloads || !Array.isArray(build.otherDownloads)) return;
+
+  for (const asset of build.otherDownloads) {
+    if (typeof asset?.file !== "string" || !RELEASE_SEGMENT.test(asset.file) || typeof asset.label !== "string") continue;
+    const link = document.createElement("a");
+    link.href = await downloadURL(asset.file, asset.release);
+    link.download = asset.file;
+    link.textContent = asset.label;
+    otherDownloads.append(link);
+  }
+  otherDownloads.hidden = !otherDownloads.childElementCount;
 }
 
 async function loadBuilds() {

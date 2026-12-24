@@ -191,7 +191,7 @@ a { color: inherit; }
   position: relative;
   display: grid;
   grid-template-columns: 76px 1fr;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto auto;
   column-gap: 14px;
   align-content: start;
   padding: 22px 26px 22px 24px;
@@ -208,6 +208,16 @@ a { color: inherit; }
 .card-foot { grid-row: 4; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 2px dashed rgba(139, 90, 46, .35); }
 .card-foot .btn { margin-inline-start: auto; }
 .card-size { font: 20px var(--game); color: var(--paper-ink); }
+
+.card-downloads {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.card-downloads a { padding-block: 4px; text-underline-offset: 3px; }
 
 /* Browser play: framed lookout painting. */
 .play { width: min(1200px, 100% - 2 * var(--gutter)); margin: 64px auto 0; }
