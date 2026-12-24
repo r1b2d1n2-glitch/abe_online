@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#5c2c12">
+    <meta name="description" content="Community archive of Angry Birds Epic builds: download for Windows, macOS, Android and iOS, or play right in your browser.">
+    <title>Angry Birds Epic · Build Archive</title>
+    <link rel="icon" href="./assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+    <link rel="preload" href="./assets/angrybirds-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/art/key-art.jpg" as="image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="Angry Birds Epic build archive, home">
+          <img src="./assets/art/logo.png" alt="" width="700" height="340">
+          <span>Build Archive</span>
+        </a>
+        <nav class="topnav" aria-label="Sections">
+          <a href="#downloads">Downloads</a>
+          <a href="#play">Play</a>
+          <a href="https://github.com/r1b2d1n2-glitch/abebuilds/releases" target="_blank" rel="noreferrer">Releases</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-inner">
+          <h1 id="page-title" class="hero-logo"><img src="./assets/art/logo.png" alt="Angry Birds Epic" width="700" height="340"></h1>
+          <p class="hero-tagline outlined">The adventure lives on</p>
+          <p class="hero-lede">Play Angry Birds Epic in your browser, install the web app, or check GitHub for available downloads.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-large" href="./play/" target="_blank" rel="noopener">
+              <span>Play now</span>
+            </a>
+            <a class="btn btn-green btn-large" href="#downloads"><span>Downloads</span></a>
+          </div>
+          <p class="hero-meta" data-build-meta hidden>Latest build date <time data-build-date></time></p>
+        </div>
+      </section>
+
+      <section id="downloads" class="downloads" aria-labelledby="downloads-title">
+        <div class="board">
+          <h2 id="downloads-title" class="ribbon"><span class="outlined">Choose your platform</span></h2>
+
+          <div class="platform-grid">
+            <article class="card" data-platform="windows">
+              <img class="card-bird" src="./assets/ui/bird-red.png" alt="" width="80" height="80">
+              <h3>Windows</h3>
+              <p class="card-kind">64-bit · ZIP archive</p>
+              <p class="card-status" data-status hidden><strong data-status-label></strong> <span data-status-note></span></p>
+              <div class="card-foot">
+                <span class="card-size" data-size hidden></span>
+                <a class="btn btn-green" data-download data-platform-name="Windows" href="https://github.com/r1b2d1n2-glitch/abebuilds/releases" aria-label="View releases for Windows"><span>View releases</span></a>
+              </div>
+            </article>
+
+            <article class="card" data-platform="macos">
+              <img class="card-bird" src="./assets/ui/bird-white.png" alt="" width="80" height="80">
+              <h3>macOS</h3>
+              <p class="card-kind">Epic.app · ZIP archive</p>
+              <p class="card-status" data-status hidden><strong data-status-label></strong> <span data-status-note></span></p>
+              <div class="card-foot">
+                <span class="card-size" data-size hidden></span>
+                <a class="btn btn-green" data-download data-platform-name="macOS" href="https://github.com/r1b2d1n2-glitch/abebuilds/releases" aria-label="View releases for macOS"><span>View releases</span></a>
+              </div>
+            </article>
+
+            <article class="card" data-platform="android">
+              <img class="card-bird" src="./assets/ui/bird-yellow.png" alt="" width="80" height="80">
+              <h3>Android</h3>
+              <p class="card-kind">APK · direct install</p>
+              <p class="card-status" data-status hidden><strong data-status-label></strong> <span data-status-note></span></p>
+              <div class="card-foot">
+                <span class="card-size" data-size hidden></span>
+                <a class="btn btn-green" data-download data-platform-name="Android" href="https://github.com/r1b2d1n2-glitch/abebuilds/releases" aria-label="View releases for Android"><span>View releases</span></a>
+              </div>
+            </article>
+
+            <article class="card" data-platform="ios">
+              <img class="card-bird" src="./assets/ui/bird-blues.png" alt="" width="80" height="80">
+              <h3>iOS</h3>
+              <p class="card-kind">Xcode project · not a signed IPA</p>
+              <p class="card-status" data-status hidden><strong data-status-label></strong> <span data-status-note></span></p>
+              <div class="card-foot">
+                <span class="card-size" data-size hidden></span>
+                <a class="btn btn-green" data-download data-platform-name="iOS" href="https://github.com/r1b2d1n2-glitch/abebuilds/releases" aria-label="View releases for iOS"><span>View releases</span></a>
+              </div>
+            </article>
+
+            <article class="card" data-platform="linux">
+              <img class="card-bird" src="./assets/ui/bird-black.png" alt="" width="80" height="80">
+              <h3>Linux</h3>
+              <p class="card-kind">AppImage · Flatpak</p>
+              <p class="card-status" data-status hidden><strong data-status-label></strong> <span data-status-note></span></p>
+              <div class="card-foot">
+                <span class="card-size" data-size hidden></span>
+                <a class="btn btn-green" data-download data-platform-name="Linux" href="https://github.com/r1b2d1n2-glitch/abebuilds/releases" aria-label="View releases for Linux"><span>View releases</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="play" class="play" data-platform="webgl" aria-labelledby="play-title">
+        <div class="play-frame">
+          <div class="play-copy">
+            <h2 id="play-title" class="outlined">Ready for battle?</h2>
+            <p>No install needed. The browser edition opens in its own page and scales to your screen. Your progress is saved in this browser.</p>
+            <a class="btn btn-gold btn-large" href="./play/" target="_blank" rel="noopener">
+              <span>Play in browser</span>
+            </a>
+            <p class="play-meta"><a href="./play/#install">Install web app</a></p>
+            <p class="play-meta"><span data-size hidden></span><a data-download data-platform-name="WebGL" href="https://github.com/r1b2d1n2-glitch/abebuilds/releases" aria-label="View releases for WebGL"><span>View releases</span></a></p>
+            <p class="play-meta" data-status hidden><strong data-status-label></strong> <span data-status-note></span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide" aria-labelledby="guide-title">
+        <div class="scroll">
+          <h2 id="guide-title">Before you install</h2>
+          <dl class="guide-list">
+            <div><dt><img src="./assets/ui/bird-red.png" alt="" width="80" height="80">Windows</dt><dd>Unzip the whole folder and run <b>Epic.exe</b>. Keep the files next to it.</dd></div>
+            <div><dt><img src="./assets/ui/bird-white.png" alt="" width="80" height="80">macOS</dt><dd>Unzip and move <b>Epic.app</b> to Applications. The app is not notarized, so macOS blocks the first launch: open System Settings → Privacy &amp; Security and click Open Anyway.</dd></div>
+            <div><dt><img src="./assets/ui/bird-yellow.png" alt="" width="80" height="80">Android</dt><dd>Open the APK on your device and allow installs from this source when asked.</dd></div>
+            <div><dt><img src="./assets/ui/bird-blues.png" alt="" width="80" height="80">iOS</dt><dd>Open the project in Xcode on a Mac, choose your signing team, then build to your iPhone or iPad.</dd></div>
+            <div><dt><img src="./assets/ui/icon-globe.png" alt="" width="110" height="110">Browser</dt><dd>Use a current Chrome, Edge, Safari or Firefox. Clearing this site's data also clears your browser save.</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <img class="footer-art" src="./assets/ui/art-sleeping-pigs.png" alt="" width="205" height="153">
+        <p><strong>Fan-made community archive.</strong> Not affiliated with Rovio Entertainment. Angry Birds Epic and all related assets belong to their respective rights holders.</p>
+        <a class="footer-link" href="https://github.com/r1b2d1n2-glitch/abebuilds" target="_blank" rel="noreferrer">Source on GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
